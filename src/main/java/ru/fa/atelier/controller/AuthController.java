@@ -19,26 +19,33 @@ import org.springframework.web.bind.annotation.PostMapping;
 public class AuthController {
     private final UserService userService;
 
-/**
+    /**
      * Показывает форму входа.
+     * @return имя шаблона входа
      */
     @GetMapping("/login")
     public String login() {
         return "auth/login";
     }
 
-    @GetMapping("/register")
-/**
+    /**
      * Показывает форму регистрации и подготавливает модель страницы.
+     * @param model модель данных страницы
+     * @return имя шаблона регистрации
      */
-/**
-     * Проверяет данные регистрации и создает учетную запись клиента.
-     */
+    @GetMapping("/register")
     public String registerForm(Model model) {
         model.addAttribute("registrationForm", new RegistrationForm());
         return "auth/register";
     }
 
+    /**
+     * Проверяет данные регистрации и создает учетную запись клиента.
+     * @param registrationForm данные регистрации
+     * @param bindingResult результаты проверки формы
+     * @param model модель данных страницы
+     * @return имя шаблона регистрации или адрес перенаправления после успеха
+     */
     @PostMapping("/register")
     public String register(@Valid @ModelAttribute RegistrationForm registrationForm,
                            BindingResult bindingResult, Model model) {

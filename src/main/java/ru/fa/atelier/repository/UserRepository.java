@@ -22,5 +22,10 @@ public interface UserRepository extends JpaRepository<User, Long> {
      * @return true, если адрес уже используется
      */
     boolean existsByEmail(String email);
+    /**
+     * Подсчитывает учетные записи с указанной ролью.
+     * @param role роль учетной записи
+     * @return количество пользователей с этой ролью
+     */
     long countByRole(Role role);
 }

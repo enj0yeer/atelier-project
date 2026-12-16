@@ -75,8 +75,17 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
                                 @Param("search") String search,
                                 Sort sort);
 
+    /**
+     * Подсчитывает заказы с указанным статусом.
+     * @param status статус заказа
+     * @return количество заказов с этим статусом
+     */
     long countByStatus(OrderStatus status);
 
+    /**
+     * Рассчитывает общую стоимость всех заказов.
+     * @return сумма стоимости всех заказов
+     */
     @Query("select coalesce(sum(o.totalPrice), 0) from AtelierOrder o")
     BigDecimal calculateTotalRevenue();
 

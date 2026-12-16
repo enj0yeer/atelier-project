@@ -16,8 +16,8 @@ public interface ServiceRepository extends JpaRepository<Service, Long> {
     List<Service> findAllByActiveTrueOrderByNameAsc();
 /**
      * Проверяет наличие услуги с таким названием без учета регистра.
-     * @param name название для проверки
-     * @return true, если название уже используется
+     * @param name название услуги
+     * @return true, если название уже занято
      */
     boolean existsByNameIgnoreCase(String name);
 }

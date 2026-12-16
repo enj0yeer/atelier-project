@@ -18,6 +18,8 @@ public class StatisticsController {
 
 /**
      * Загружает сводные показатели и показывает страницу статистики.
+     * @param model модель данных страницы
+     * @return имя шаблона статистики
      */
     @GetMapping("/statistics")
     @PreAuthorize("hasAnyRole('MASTER', 'ADMIN')")

@@ -24,7 +24,8 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
     private final CustomUserDetailsService userDetailsService;
 
-    /** Создает кодировщик паролей на основе BCrypt.
+    /**
+     * Создает кодировщик паролей на основе BCrypt.
      * @return настроенный кодировщик паролей
      */
     @Bean
@@ -32,7 +33,8 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
-    /** Создает провайдер аутентификации на основе учетных записей приложения.
+    /**
+     * Создает провайдер аутентификации на основе учетных записей приложения.
      * @param passwordEncoder кодировщик сохраненных паролей
      * @return провайдер проверки учетных данных
      */
@@ -44,7 +46,8 @@ public class SecurityConfig {
         return provider;
     }
 
-    /** Получает менеджер аутентификации, настроенный Spring Security.
+    /**
+     * Получает менеджер аутентификации, настроенный Spring Security.
      * @param configuration конфигурация механизмов аутентификации
      * @return менеджер аутентификации
      * @throws Exception если Spring не может создать менеджер
@@ -55,7 +58,8 @@ public class SecurityConfig {
         return configuration.getAuthenticationManager();
     }
 
-    /** Настраивает доступ к маршрутам, вход, выход и обработку отказа в доступе.
+    /**
+     * Настраивает доступ к маршрутам, вход, выход и обработку отказа в доступе.
      * @param http построитель цепочки фильтров безопасности
      * @param authenticationProvider провайдер проверки учетных данных
      * @return цепочка фильтров безопасности

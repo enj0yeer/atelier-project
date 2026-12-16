@@ -17,6 +17,8 @@ public class AboutController {
 
 /**
      * Показывает главную страницу и передает в шаблон доступные данные.
+     * @param model модель данных главной страницы
+     * @return имя шаблона главной страницы
      */
     @GetMapping("/")
     public String index(Model model) {
@@ -26,6 +28,7 @@ public class AboutController {
 
 /**
      * Показывает страницу с информацией об авторе проекта.
+     * @return имя шаблона страницы об авторе
      */
     @GetMapping("/about")
     public String about() {

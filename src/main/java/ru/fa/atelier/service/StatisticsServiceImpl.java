@@ -24,6 +24,7 @@ public class StatisticsServiceImpl implements StatisticsService {
 
 /**
      * Собирает показатели по заказам, пользователям и срокам выполнения.
+     * @return сводные показатели заказов, пользователей, выручки и сроков
      */
     @Override
     @Transactional(readOnly = true)

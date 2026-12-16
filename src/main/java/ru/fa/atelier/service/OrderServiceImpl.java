@@ -29,6 +29,9 @@ public class OrderServiceImpl implements OrderService {
 
 /**
      * Создает заказ клиента и рассчитывает его стоимость по цене услуги.
+     * @param email email учетной записи клиента
+     * @param form данные оформляемого заказа
+     * @return сохраненный заказ
      */
     @Override
     @Transactional
@@ -65,6 +68,11 @@ public class OrderServiceImpl implements OrderService {
 
 /**
      * Возвращает заказы указанного клиента с фильтрами и сортировкой.
+     * @param email email учетной записи клиента
+     * @param status необязательный статус для фильтрации
+     * @param search строка поиска
+     * @param sortBy ключ сортировки
+     * @return список заказов клиента
      */
     @Override
     @Transactional(readOnly = true)
@@ -74,6 +82,10 @@ public class OrderServiceImpl implements OrderService {
 
 /**
      * Возвращает общий список заказов с фильтрами и сортировкой.
+     * @param status необязательный статус для фильтрации
+     * @param search строка поиска
+     * @param sortBy ключ сортировки
+     * @return список заказов
      */
     @Override
     @Transactional(readOnly = true)
@@ -95,6 +107,10 @@ public class OrderServiceImpl implements OrderService {
 
 /**
      * Проверяет право исполнителя и допустимость перехода перед изменением статуса.
+     * @param orderId идентификатор заказа
+     * @param status новый статус
+     * @param actorEmail email пользователя, выполняющего операцию
+     * @param actorRole роль пользователя
      */
     @Override
     @Transactional
@@ -132,6 +148,7 @@ public class OrderServiceImpl implements OrderService {
 
 /**
      * Удаляет заказ вместе с его позициями.
+     * @param orderId идентификатор удаляемого заказа
      */
     @Override
     @Transactional

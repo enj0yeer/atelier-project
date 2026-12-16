@@ -19,6 +19,7 @@ public class ServiceServiceImpl implements ServiceService {
 
 /**
      * Возвращает активные услуги, доступные в каталоге.
+     * @return список активных услуг
      */
     @Override
     @Transactional(readOnly = true)
@@ -28,6 +29,8 @@ public class ServiceServiceImpl implements ServiceService {
 
 /**
      * Находит услугу по идентификатору.
+     * @param id идентификатор услуги
+     * @return найденная услуга
      */
     @Override
     @Transactional(readOnly = true)
@@ -38,6 +41,8 @@ public class ServiceServiceImpl implements ServiceService {
 
 /**
      * Создает услугу после проверки ее названия.
+     * @param form данные новой услуги
+     * @return сохраненная услуга
      */
     @Override
     @Transactional
@@ -54,6 +59,9 @@ public class ServiceServiceImpl implements ServiceService {
 
 /**
      * Обновляет данные существующей услуги.
+     * @param id идентификатор услуги
+     * @param form новые данные услуги
+     * @return обновленная услуга
      */
     @Override
     @Transactional
@@ -69,6 +77,7 @@ public class ServiceServiceImpl implements ServiceService {
 
 /**
      * Исключает услугу из активного каталога.
+     * @param id идентификатор услуги
      */
     @Override
     @Transactional

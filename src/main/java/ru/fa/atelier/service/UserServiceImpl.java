@@ -33,6 +33,8 @@ public class UserServiceImpl implements UserService {
 
 /**
      * Создает учетную запись клиента и связанный профиль.
+     * @param form данные регистрации клиента
+     * @return созданная учетная запись
      */
     @Override
     @Transactional
@@ -66,6 +68,7 @@ public class UserServiceImpl implements UserService {
 
 /**
      * Возвращает учетные записи для административного списка.
+     * @return список учетных записей
      */
     @Override
     @Transactional(readOnly = true)
@@ -75,6 +78,9 @@ public class UserServiceImpl implements UserService {
 
 /**
      * Изменяет роль пользователя с проверкой административных ограничений.
+     * @param userId идентификатор пользователя
+     * @param role новая роль
+     * @param adminEmail email администратора, выполняющего операцию
      */
     @Override
     @Transactional
@@ -99,6 +105,8 @@ public class UserServiceImpl implements UserService {
 
 /**
      * Удаляет учетную запись, если это не нарушает ограничения системы.
+     * @param userId идентификатор пользователя
+     * @param adminEmail email администратора, выполняющего операцию
      */
     @Override
     @Transactional

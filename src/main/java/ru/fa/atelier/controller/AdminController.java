@@ -26,6 +26,8 @@ public class AdminController {
 
 /**
      * Показывает список учетных записей для администратора.
+     * @param model модель данных страницы
+     * @return имя шаблона списка пользователей
      */
     @GetMapping("/users")
     public String users(Model model) {
@@ -36,6 +38,11 @@ public class AdminController {
 
 /**
      * Изменяет роль выбранной учетной записи.
+     * @param id идентификатор пользователя
+     * @param role назначаемая роль
+     * @param authentication данные вошедшего администратора
+     * @param redirectAttributes атрибуты перенаправления
+     * @return адрес перенаправления к списку пользователей
      */
     @PostMapping("/users/{id}/role")
     public String changeUserRole(@PathVariable Long id,
@@ -49,6 +56,10 @@ public class AdminController {
 
 /**
      * Удаляет учетную запись с учетом ограничений сервиса.
+     * @param id идентификатор пользователя
+     * @param authentication данные вошедшего администратора
+     * @param redirectAttributes атрибуты перенаправления
+     * @return адрес перенаправления к списку пользователей
      */
     @PostMapping("/users/{id}/delete")
     public String deleteUser(@PathVariable Long id,
@@ -65,6 +76,8 @@ public class AdminController {
 
 /**
      * Показывает пустую форму добавления услуги.
+     * @param model модель данных страницы
+     * @return имя шаблона формы услуги
      */
     @GetMapping("/services/new")
     public String newService(Model model) {
@@ -75,6 +88,11 @@ public class AdminController {
 
 /**
      * Проверяет и сохраняет новую услугу.
+     * @param serviceForm данные новой услуги
+     * @param bindingResult результаты проверки формы
+     * @param model модель данных страницы
+     * @param redirectAttributes атрибуты перенаправления
+     * @return имя шаблона формы или адрес перенаправления
      */
     @PostMapping("/services")
     public String createService(@Valid @ModelAttribute ServiceForm serviceForm,
@@ -92,6 +110,9 @@ public class AdminController {
 
 /**
      * Показывает форму редактирования выбранной услуги.
+     * @param id идентификатор услуги
+     * @param model модель данных страницы
+     * @return имя шаблона формы услуги
      */
     @GetMapping("/services/{id}/edit")
     public String editService(@PathVariable Long id, Model model) {
@@ -108,6 +129,12 @@ public class AdminController {
 
 /**
      * Проверяет и сохраняет изменения услуги.
+     * @param id идентификатор услуги
+     * @param serviceForm измененные данные услуги
+     * @param bindingResult результаты проверки формы
+     * @param model модель данных страницы
+     * @param redirectAttributes атрибуты перенаправления
+     * @return имя шаблона формы или адрес перенаправления
      */
     @PostMapping("/services/{id}")
     public String updateService(@PathVariable Long id,
@@ -127,6 +154,9 @@ public class AdminController {
 
 /**
      * Скрывает услугу из активного каталога.
+     * @param id идентификатор услуги
+     * @param redirectAttributes атрибуты перенаправления
+     * @return адрес перенаправления к каталогу услуг
      */
     @PostMapping("/services/{id}/deactivate")
     public String deactivateService(@PathVariable Long id, RedirectAttributes redirectAttributes) {

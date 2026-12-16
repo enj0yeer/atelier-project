@@ -25,8 +25,14 @@ public class OrderController {
     private final OrderService orderService;
     private final ServiceService serviceService;
 
-/**
+    /**
      * Показывает заказы с учетом роли пользователя, фильтра и сортировки.
+     * @param authentication данные вошедшего пользователя
+     * @param status необязательный статус для фильтрации
+     * @param q необязательная строка поиска
+     * @param sortBy ключ сортировки
+     * @param model модель данных страницы
+     * @return имя шаблона списка заказов
      */
     @GetMapping
     public String list(Authentication authentication,
@@ -47,20 +53,28 @@ public class OrderController {
         return "orders/list";
     }
 
+    /**
+     * Подготавливает форму создания заказа и список доступных услуг.
+     * @param model модель данных страницы
+     * @return имя шаблона формы заказа
+     */
     @GetMapping("/new")
     @PreAuthorize("hasRole('CLIENT')")
-/**
-     * Подготавливает форму создания заказа и список доступных услуг.
-     */
-/**
-     * Проверяет форму и создает заказ от имени вошедшего клиента.
-     */
     public String createForm(Model model) {
         model.addAttribute("orderForm", new OrderForm());
         model.addAttribute("services", serviceService.findActive());
         return "orders/form";
     }
 
+    /**
+     * Проверяет форму и создает заказ от имени вошедшего клиента.
+     * @param orderForm заполненные данные заказа
+     * @param bindingResult результаты проверки формы
+     * @param authentication данные вошедшего клиента
+     * @param model модель данных страницы
+     * @param redirectAttributes атрибуты перенаправления
+     * @return имя шаблона формы или адрес перенаправления
+     */
     @PostMapping
     @PreAuthorize("hasRole('CLIENT')")
     public String create(@Valid @ModelAttribute OrderForm orderForm,
@@ -83,8 +97,13 @@ public class OrderController {
         }
     }
 
-/**
+    /**
      * Запрашивает у сервиса переход заказа в выбранный статус.
+     * @param id идентификатор заказа
+     * @param status новый статус заказа
+     * @param authentication данные вошедшего сотрудника
+     * @param redirectAttributes атрибуты перенаправления
+     * @return адрес перенаправления к списку заказов
      */
     @PostMapping("/{id}/status")
     @PreAuthorize("hasAnyRole('MASTER', 'ADMIN')")
@@ -100,8 +119,11 @@ public class OrderController {
         return "redirect:/orders";
     }
 
-/**
+    /**
      * Удаляет заказ и возвращает администратора к списку заказов.
+     * @param id идентификатор заказа
+     * @param redirectAttributes атрибуты перенаправления
+     * @return адрес перенаправления к списку заказов
      */
     @PostMapping("/{id}/delete")
     @PreAuthorize("hasRole('ADMIN')")

@@ -18,6 +18,8 @@ public class ServiceController {
 
 /**
      * Показывает активные услуги каталога.
+     * @param model модель данных страницы
+     * @return имя шаблона каталога услуг
      */
     @GetMapping
     public String list(Model model) {

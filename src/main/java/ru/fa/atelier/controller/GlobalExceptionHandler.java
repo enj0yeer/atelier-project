@@ -19,6 +19,9 @@ public class GlobalExceptionHandler {
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 /**
      * Обрабатывает ситуацию, когда запрошенная запись не найдена.
+     * @param exception исключение отсутствующей записи
+     * @param model модель данных страницы ошибки
+     * @return имя шаблона ошибки
      */
     @ExceptionHandler(EntityNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
@@ -30,6 +33,9 @@ public class GlobalExceptionHandler {
 
 /**
      * Показывает сообщение о некорректном запросе.
+     * @param exception исключение с причиной некорректного запроса
+     * @param model модель данных страницы ошибки
+     * @return имя шаблона ошибки
      */
     @ExceptionHandler(IllegalArgumentException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
@@ -41,6 +47,9 @@ public class GlobalExceptionHandler {
 
 /**
      * Обрабатывает конфликт ограничений целостности данных.
+     * @param exception исключение нарушения целостности данных
+     * @param model модель данных страницы ошибки
+     * @return имя шаблона ошибки
      */
     @ExceptionHandler(DataIntegrityViolationException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
@@ -52,6 +61,9 @@ public class GlobalExceptionHandler {
 
 /**
      * Возвращает страницу отказа в доступе.
+     * @param exception исключение отказа в доступе
+     * @param model модель данных страницы ошибки
+     * @return имя шаблона ошибки
      */
     @ExceptionHandler(AccessDeniedException.class)
     @ResponseStatus(HttpStatus.FORBIDDEN)
@@ -63,6 +75,9 @@ public class GlobalExceptionHandler {
 
 /**
      * Записывает подробности неожиданной ошибки в журнал и показывает общее сообщение.
+     * @param exception неожиданное исключение
+     * @param model модель данных страницы ошибки
+     * @return имя шаблона ошибки
      */
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
