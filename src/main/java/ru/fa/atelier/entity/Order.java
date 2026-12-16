@@ -11,6 +11,9 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Заказ клиента с плановым сроком, статусом, исполнителем и позициями услуг.
+ */
 @Entity(name = "AtelierOrder")
 @Table(name = "orders")
 @Getter
@@ -61,11 +64,17 @@ public class Order {
         }
     }
 
+    /** Добавляет позицию в заказ и устанавливает обратную связь с ним.
+     * @param item позиция заказа для добавления
+     */
     public void addItem(OrderItem item) {
         items.add(item);
         item.setOrder(this);
     }
 
+    /** Возвращает человекочитаемое название текущего статуса.
+     * @return название статуса на русском языке
+     */
     public String getStatusLabel() {
         return switch (status) {
             case NEW -> "Новый";

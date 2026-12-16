@@ -7,6 +7,9 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 
+/**
+ * Позиция заказа: выбранная услуга, количество и сохраненная на момент оформления цена.
+ */
 @Entity
 @Table(name = "order_items")
 @Getter

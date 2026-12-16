@@ -14,6 +14,9 @@ import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
 
+/**
+ * Учетная запись пользователя и данные, необходимые для аутентификации Spring Security.
+ */
 @Entity
 @Table(name = "users")
 @Getter
@@ -51,11 +54,17 @@ public class User implements UserDetails {
         }
     }
 
+    /** Преобразует назначенную роль в полномочие Spring Security.
+     * @return набор полномочий пользователя
+     */
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of(new SimpleGrantedAuthority("ROLE_" + role.name()));
     }
 
+    /** Использует электронную почту как имя пользователя для входа.
+     * @return адрес электронной почты учетной записи
+     */
     @Override
     public String getUsername() {
         return email;

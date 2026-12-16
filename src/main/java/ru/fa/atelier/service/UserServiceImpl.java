@@ -19,6 +19,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Locale;
 
+/**
+ * Реализует регистрацию, смену ролей и удаление учетных записей с проверкой ограничений.
+ */
 @org.springframework.stereotype.Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
@@ -28,6 +31,9 @@ public class UserServiceImpl implements UserService {
     private final OrderRepository orderRepository;
     private final PasswordEncoder passwordEncoder;
 
+/**
+     * Создает учетную запись клиента и связанный профиль.
+     */
     @Override
     @Transactional
     public User register(RegistrationForm form) {
@@ -58,12 +64,18 @@ public class UserServiceImpl implements UserService {
         return user;
     }
 
+/**
+     * Возвращает учетные записи для административного списка.
+     */
     @Override
     @Transactional(readOnly = true)
     public List<User> findAll() {
         return userRepository.findAll();
     }
 
+/**
+     * Изменяет роль пользователя с проверкой административных ограничений.
+     */
     @Override
     @Transactional
     public void changeRole(Long userId, Role role, String adminEmail) {
@@ -85,6 +97,9 @@ public class UserServiceImpl implements UserService {
         userRepository.save(target);
     }
 
+/**
+     * Удаляет учетную запись, если это не нарушает ограничения системы.
+     */
     @Override
     @Transactional
     public void deleteUser(Long userId, String adminEmail) {

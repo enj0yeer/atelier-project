@@ -13,12 +13,18 @@ import java.util.ArrayList;
 import java.util.List;
 import ru.fa.atelier.entity.Order;
 
+/**
+ * Рассчитывает количество и сумму заказов, распределение по статусам и средний срок выполнения.
+ */
 @org.springframework.stereotype.Service
 @RequiredArgsConstructor
 public class StatisticsServiceImpl implements StatisticsService {
     private final OrderRepository orderRepository;
     private final UserRepository userRepository;
 
+/**
+     * Собирает показатели по заказам, пользователям и срокам выполнения.
+     */
     @Override
     @Transactional(readOnly = true)
     public StatisticsData getSummary() {

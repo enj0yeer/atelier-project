@@ -14,6 +14,9 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+/**
+ * Обрабатывает административные операции с учетными записями и каталогом услуг.
+ */
 @Controller
 @RequiredArgsConstructor
 @RequestMapping("/admin")
@@ -21,6 +24,9 @@ public class AdminController {
     private final UserService userService;
     private final ServiceService serviceService;
 
+/**
+     * Показывает список учетных записей для администратора.
+     */
     @GetMapping("/users")
     public String users(Model model) {
         model.addAttribute("users", userService.findAll());
@@ -28,6 +34,9 @@ public class AdminController {
         return "admin/users";
     }
 
+/**
+     * Изменяет роль выбранной учетной записи.
+     */
     @PostMapping("/users/{id}/role")
     public String changeUserRole(@PathVariable Long id,
                                  @RequestParam Role role,
@@ -38,6 +47,9 @@ public class AdminController {
         return "redirect:/admin/users";
     }
 
+/**
+     * Удаляет учетную запись с учетом ограничений сервиса.
+     */
     @PostMapping("/users/{id}/delete")
     public String deleteUser(@PathVariable Long id,
                              Authentication authentication,
@@ -51,6 +63,9 @@ public class AdminController {
         return "redirect:/admin/users";
     }
 
+/**
+     * Показывает пустую форму добавления услуги.
+     */
     @GetMapping("/services/new")
     public String newService(Model model) {
         model.addAttribute("serviceForm", new ServiceForm());
@@ -58,6 +73,9 @@ public class AdminController {
         return "admin/services/form";
     }
 
+/**
+     * Проверяет и сохраняет новую услугу.
+     */
     @PostMapping("/services")
     public String createService(@Valid @ModelAttribute ServiceForm serviceForm,
                                 BindingResult bindingResult,
@@ -72,6 +90,9 @@ public class AdminController {
         return "redirect:/services";
     }
 
+/**
+     * Показывает форму редактирования выбранной услуги.
+     */
     @GetMapping("/services/{id}/edit")
     public String editService(@PathVariable Long id, Model model) {
         Service service = serviceService.findById(id);
@@ -85,6 +106,9 @@ public class AdminController {
         return "admin/services/form";
     }
 
+/**
+     * Проверяет и сохраняет изменения услуги.
+     */
     @PostMapping("/services/{id}")
     public String updateService(@PathVariable Long id,
                                 @Valid @ModelAttribute ServiceForm serviceForm,
@@ -101,6 +125,9 @@ public class AdminController {
         return "redirect:/services";
     }
 
+/**
+     * Скрывает услугу из активного каталога.
+     */
     @PostMapping("/services/{id}/deactivate")
     public String deactivateService(@PathVariable Long id, RedirectAttributes redirectAttributes) {
         serviceService.deactivate(id);

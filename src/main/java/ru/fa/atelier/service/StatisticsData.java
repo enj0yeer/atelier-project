@@ -6,6 +6,9 @@ import lombok.Getter;
 import java.math.BigDecimal;
 import java.util.List;
 
+/**
+ * Сводные показатели заказов, выручки и сроков выполнения для страницы статистики.
+ */
 @Getter
 @AllArgsConstructor
 public class StatisticsData {

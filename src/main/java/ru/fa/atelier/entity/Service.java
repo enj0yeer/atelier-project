@@ -9,6 +9,9 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 
+/**
+ * Услуга ателье с описанием, стоимостью и признаком доступности в каталоге.
+ */
 @Entity
 @Table(name = "services")
 @Getter

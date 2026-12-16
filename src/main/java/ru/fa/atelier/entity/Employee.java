@@ -6,6 +6,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/**
+ * Профиль сотрудника ателье, используемый для назначения исполнителя заказа.
+ */
 @Entity
 @Table(name = "employees")
 @Getter

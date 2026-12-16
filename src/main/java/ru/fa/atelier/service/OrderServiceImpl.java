@@ -14,6 +14,9 @@ import org.springframework.data.domain.Sort;
 import java.math.BigDecimal;
 import java.util.List;
 
+/**
+ * Реализует правила создания и обработки заказов, включая переходы статусов и назначение мастера.
+ */
 @org.springframework.stereotype.Service
 @RequiredArgsConstructor
 public class OrderServiceImpl implements OrderService {
@@ -24,6 +27,9 @@ public class OrderServiceImpl implements OrderService {
     private final ServiceRepository serviceRepository;
     private final EmployeeRepository employeeRepository;
 
+/**
+     * Создает заказ клиента и рассчитывает его стоимость по цене услуги.
+     */
     @Override
     @Transactional
     public Order createForClient(String email, OrderForm form) {
@@ -57,12 +63,18 @@ public class OrderServiceImpl implements OrderService {
         return orderRepository.save(order);
     }
 
+/**
+     * Возвращает заказы указанного клиента с фильтрами и сортировкой.
+     */
     @Override
     @Transactional(readOnly = true)
     public List<Order> findForClient(String email, OrderStatus status, String search, String sortBy) {
         return orderRepository.searchForClient(email, status, normalizeSearch(search), toSort(sortBy));
     }
 
+/**
+     * Возвращает общий список заказов с фильтрами и сортировкой.
+     */
     @Override
     @Transactional(readOnly = true)
     public List<Order> findAll(OrderStatus status, String search, String sortBy) {
@@ -81,6 +93,9 @@ public class OrderServiceImpl implements OrderService {
         return search == null || search.isBlank() ? "" : search.trim();
     }
 
+/**
+     * Проверяет право исполнителя и допустимость перехода перед изменением статуса.
+     */
     @Override
     @Transactional
     public void changeStatus(Long orderId, OrderStatus status, String actorEmail, Role actorRole) {
@@ -115,6 +130,9 @@ public class OrderServiceImpl implements OrderService {
         orderRepository.save(order);
     }
 
+/**
+     * Удаляет заказ вместе с его позициями.
+     */
     @Override
     @Transactional
     public void delete(Long orderId) {

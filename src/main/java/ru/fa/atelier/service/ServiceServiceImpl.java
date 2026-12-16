@@ -9,17 +9,26 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+/**
+ * Реализует получение, создание, изменение и деактивацию услуг.
+ */
 @org.springframework.stereotype.Service
 @RequiredArgsConstructor
 public class ServiceServiceImpl implements ServiceService {
     private final ServiceRepository serviceRepository;
 
+/**
+     * Возвращает активные услуги, доступные в каталоге.
+     */
     @Override
     @Transactional(readOnly = true)
     public List<Service> findActive() {
         return serviceRepository.findAllByActiveTrueOrderByNameAsc();
     }
 
+/**
+     * Находит услугу по идентификатору.
+     */
     @Override
     @Transactional(readOnly = true)
     public Service findById(Long id) {
@@ -27,6 +36,9 @@ public class ServiceServiceImpl implements ServiceService {
                 .orElseThrow(() -> new EntityNotFoundException("Услуга не найдена"));
     }
 
+/**
+     * Создает услугу после проверки ее названия.
+     */
     @Override
     @Transactional
     public Service create(ServiceForm form) {
@@ -40,6 +52,9 @@ public class ServiceServiceImpl implements ServiceService {
         return serviceRepository.save(service);
     }
 
+/**
+     * Обновляет данные существующей услуги.
+     */
     @Override
     @Transactional
     public Service update(Long id, ServiceForm form) {
@@ -52,6 +67,9 @@ public class ServiceServiceImpl implements ServiceService {
         return serviceRepository.save(service);
     }
 
+/**
+     * Исключает услугу из активного каталога.
+     */
     @Override
     @Transactional
     public void deactivate(Long id) {

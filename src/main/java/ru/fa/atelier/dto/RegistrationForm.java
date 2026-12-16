@@ -6,6 +6,9 @@ import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * Данные, введенные при регистрации клиентской учетной записи.
+ */
 @Getter
 @Setter
 public class RegistrationForm {

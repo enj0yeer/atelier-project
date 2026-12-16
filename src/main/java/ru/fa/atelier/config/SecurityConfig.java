@@ -15,17 +15,27 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
+/**
+ * Настраивает аутентификацию, правила доступа по ролям и защиту веб-запросов.
+ */
 @Configuration
 @EnableMethodSecurity
 @RequiredArgsConstructor
 public class SecurityConfig {
     private final CustomUserDetailsService userDetailsService;
 
+    /** Создает кодировщик паролей на основе BCrypt.
+     * @return настроенный кодировщик паролей
+     */
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
+    /** Создает провайдер аутентификации на основе учетных записей приложения.
+     * @param passwordEncoder кодировщик сохраненных паролей
+     * @return провайдер проверки учетных данных
+     */
     @Bean
     public AuthenticationProvider authenticationProvider(PasswordEncoder passwordEncoder) {
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
@@ -34,12 +44,23 @@ public class SecurityConfig {
         return provider;
     }
 
+    /** Получает менеджер аутентификации, настроенный Spring Security.
+     * @param configuration конфигурация механизмов аутентификации
+     * @return менеджер аутентификации
+     * @throws Exception если Spring не может создать менеджер
+     */
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration configuration)
             throws Exception {
         return configuration.getAuthenticationManager();
     }
 
+    /** Настраивает доступ к маршрутам, вход, выход и обработку отказа в доступе.
+     * @param http построитель цепочки фильтров безопасности
+     * @param authenticationProvider провайдер проверки учетных данных
+     * @return цепочка фильтров безопасности
+     * @throws Exception если конфигурация цепочки завершилась ошибкой
+     */
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,

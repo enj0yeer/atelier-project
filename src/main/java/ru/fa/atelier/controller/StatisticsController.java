@@ -8,11 +8,17 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
+/**
+ * Передает сводные показатели ателье на страницу статистики.
+ */
 @Controller
 @RequiredArgsConstructor
 public class StatisticsController {
     private final StatisticsService statisticsService;
 
+/**
+     * Загружает сводные показатели и показывает страницу статистики.
+     */
     @GetMapping("/statistics")
     @PreAuthorize("hasAnyRole('MASTER', 'ADMIN')")
     public String statistics(Model model) {

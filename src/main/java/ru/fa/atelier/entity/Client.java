@@ -7,6 +7,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/**
+ * Профиль клиента ателье, связанный с учетной записью пользователя.
+ */
 @Entity
 @Table(name = "clients")
 @Getter

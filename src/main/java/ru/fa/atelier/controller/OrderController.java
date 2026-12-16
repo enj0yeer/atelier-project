@@ -15,6 +15,9 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.util.List;
 
+/**
+ * Обрабатывает просмотр, создание, изменение статуса и удаление заказов через веб-интерфейс.
+ */
 @Controller
 @RequiredArgsConstructor
 @RequestMapping("/orders")
@@ -22,6 +25,9 @@ public class OrderController {
     private final OrderService orderService;
     private final ServiceService serviceService;
 
+/**
+     * Показывает заказы с учетом роли пользователя, фильтра и сортировки.
+     */
     @GetMapping
     public String list(Authentication authentication,
                        @RequestParam(required = false) OrderStatus status,
@@ -43,6 +49,12 @@ public class OrderController {
 
     @GetMapping("/new")
     @PreAuthorize("hasRole('CLIENT')")
+/**
+     * Подготавливает форму создания заказа и список доступных услуг.
+     */
+/**
+     * Проверяет форму и создает заказ от имени вошедшего клиента.
+     */
     public String createForm(Model model) {
         model.addAttribute("orderForm", new OrderForm());
         model.addAttribute("services", serviceService.findActive());
@@ -71,6 +83,9 @@ public class OrderController {
         }
     }
 
+/**
+     * Запрашивает у сервиса переход заказа в выбранный статус.
+     */
     @PostMapping("/{id}/status")
     @PreAuthorize("hasAnyRole('MASTER', 'ADMIN')")
     public String changeStatus(@PathVariable Long id,
@@ -85,6 +100,9 @@ public class OrderController {
         return "redirect:/orders";
     }
 
+/**
+     * Удаляет заказ и возвращает администратора к списку заказов.
+     */
     @PostMapping("/{id}/delete")
     @PreAuthorize("hasRole('ADMIN')")
     public String delete(@PathVariable Long id, RedirectAttributes redirectAttributes) {

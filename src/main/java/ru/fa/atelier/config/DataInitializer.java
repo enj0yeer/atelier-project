@@ -11,6 +11,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+/**
+ * Создает демонстрационные учетные записи, услуги и пример заказа при запуске приложения.
+ */
 @Configuration
 @RequiredArgsConstructor
 public class DataInitializer {

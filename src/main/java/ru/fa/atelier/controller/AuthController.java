@@ -11,17 +11,29 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
+/**
+ * Обрабатывает вход и регистрацию клиентских учетных записей.
+ */
 @Controller
 @RequiredArgsConstructor
 public class AuthController {
     private final UserService userService;
 
+/**
+     * Показывает форму входа.
+     */
     @GetMapping("/login")
     public String login() {
         return "auth/login";
     }
 
     @GetMapping("/register")
+/**
+     * Показывает форму регистрации и подготавливает модель страницы.
+     */
+/**
+     * Проверяет данные регистрации и создает учетную запись клиента.
+     */
     public String registerForm(Model model) {
         model.addAttribute("registrationForm", new RegistrationForm());
         return "auth/register";

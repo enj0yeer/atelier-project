@@ -11,9 +11,15 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/**
+ * Преобразует типовые исключения приложения в страницы с понятными сообщениями и HTTP-статусами.
+ */
 @ControllerAdvice
 public class GlobalExceptionHandler {
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+/**
+     * Обрабатывает ситуацию, когда запрошенная запись не найдена.
+     */
     @ExceptionHandler(EntityNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public String handleNotFound(EntityNotFoundException exception, Model model) {
@@ -22,6 +28,9 @@ public class GlobalExceptionHandler {
         return "error/general";
     }
 
+/**
+     * Показывает сообщение о некорректном запросе.
+     */
     @ExceptionHandler(IllegalArgumentException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public String handleBadRequest(IllegalArgumentException exception, Model model) {
@@ -30,6 +39,9 @@ public class GlobalExceptionHandler {
         return "error/general";
     }
 
+/**
+     * Обрабатывает конфликт ограничений целостности данных.
+     */
     @ExceptionHandler(DataIntegrityViolationException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public String handleConflict(DataIntegrityViolationException exception, Model model) {
@@ -38,6 +50,9 @@ public class GlobalExceptionHandler {
         return "error/general";
     }
 
+/**
+     * Возвращает страницу отказа в доступе.
+     */
     @ExceptionHandler(AccessDeniedException.class)
     @ResponseStatus(HttpStatus.FORBIDDEN)
     public String handleAccessDenied(AccessDeniedException exception, Model model) {
@@ -46,6 +61,9 @@ public class GlobalExceptionHandler {
         return "error/general";
     }
 
+/**
+     * Записывает подробности неожиданной ошибки в журнал и показывает общее сообщение.
+     */
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public String handleUnexpected(Exception exception, Model model) {

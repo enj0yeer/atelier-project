@@ -10,6 +10,9 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 
+/**
+ * Данные формы создания или редактирования услуги ателье.
+ */
 @Getter
 @Setter
 public class ServiceForm {

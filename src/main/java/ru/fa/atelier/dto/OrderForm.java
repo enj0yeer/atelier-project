@@ -10,6 +10,9 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 
+/**
+ * Данные формы, которые клиент отправляет при оформлении заказа.
+ */
 @Getter
 @Setter
 public class OrderForm {
